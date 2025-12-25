@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Keluarga Mbah MartoSitum</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Custom Scrollbar for Modal Detail */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-6 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-amber-600 rounded-full flex items-center justify-center text-white font-serif text-xl">M</div>
+                <span id="nav-title" class="font-serif text-xl font-bold tracking-wide text-stone-800 md:text-stone-900">Mbah MartoSitum</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 font-medium text-sm text-stone-600">
+                <a href="#" class="hover:text-amber-600 transition-colors">Beranda</a>
+                <a href="#gallery" class="hover:text-amber-600 transition-colors">Galeri</a>
+                <a href="#history" class="hover:text-amber-600 transition-colors">Silsilah</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-stone-800" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-white pt-24 px-6 hidden fade-in">
+        <div class="flex flex-col gap-6 text-xl font-serif text-stone-800">
+            <a href="#" onclick="toggleMobileMenu()">Beranda</a>
+            <a href="#gallery" onclick="toggleMobileMenu()">Galeri Foto</a>
+            <a href="#history" onclick="toggleMobileMenu()">Cerita Keluarga</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-20 px-6 md:pt-48 md:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-amber-100 rounded-full blur-3xl opacity-50 mix-blend-multiply"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 bg-stone-200 rounded-full blur-3xl opacity-50 mix-blend-multiply"></div>
+        
+        <div class="container mx-auto text-center relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-4">Established 19XX</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-stone-900 mb-6 leading-tight">
+                Warisan & <br/> <span class="text-amber-600 italic">Kenangan Manis</span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Menyimpan setiap tawa, cerita, dan momen berharga dari Keluarga Besar Mbah MartoSitum. Dari masa lalu untuk masa depan.
+            </p>
+            <a href="#gallery" class="inline-flex items-center gap-2 bg-stone-900 text-white px-8 py-3 rounded-full hover:bg-amber-600 transition-colors duration-300">
+                Lihat Galeri <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <section class="bg-white py-12 border-y border-stone-100">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+                <h3 class="text-3xl font-serif font-bold text-stone-800">4</h3>
+                <p class="text-stone-500 text-sm uppercase tracking-wide mt-1">Generasi</p>
+            </div>
+            <div>
+                <h3 class="text-3xl font-serif font-bold text-stone-800">100+</h3>
+                <p class="text-stone-500 text-sm uppercase tracking-wide mt-1">Anggota Keluarga</p>
+            </div>
+            <div>
+                <h3 class="text-3xl font-serif font-bold text-stone-800">∞</h3>
+                <p class="text-stone-500 text-sm uppercase tracking-wide mt-1">Kenangan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-20 px-6 bg-stone-50">
+        <div class="container mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-stone-900 mb-4">Galeri Momen</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Categories -->
+            <div id="category-container" class="flex flex-wrap justify-center gap-2 mb-12">
+                <!-- Buttons will be injected here by JS -->
+            </div>
+
+            <!-- Grid Foto -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Images will be injected here by JS -->
+            </div>
+            
+            <div id="empty-state" class="hidden text-center py-20 text-stone-400">
+                <i data-lucide="camera" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                <p>Belum ada foto di kategori ini.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 py-12 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h4 class="text-white font-serif text-2xl font-bold mb-2">Mbah MartoSitum</h4>
+                <p class="text-sm opacity-70">Menjaga silaturahmi, merawat memori.</p>
+            </div>
+            
+            <div class="flex gap-6">
+                 <div class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-amber-600 hover:text-white transition-colors cursor-pointer">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                 </div>
+                 <div class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-amber-600 hover:text-white transition-colors cursor-pointer">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                 </div>
+            </div>
+        </div>
+        <div class="text-center mt-12 pt-8 border-t border-stone-800 text-xs">
+            &copy; <span id="year"></span> Keluarga Besar Mbah MartoSitum. Dibuat dengan ❤️
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm hidden fade-in">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 z-50 text-white/70 hover:text-white transition-colors bg-white/10 p-2 rounded-full">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        
+        <div class="max-w-6xl w-full flex flex-col md:flex-row bg-white rounded-lg overflow-hidden shadow-2xl max-h-[90vh] relative">
+            
+            <!-- Image Side -->
+            <div class="w-full md:w-3/4 bg-black flex items-center justify-center relative group h-[50vh] md:h-auto">
+                <button onclick="prevImage(event)" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white bg-black/20 hover:bg-black/50 p-2 rounded-full transition-all opacity-0 group-hover:opacity-100 z-10">
+                    <i data-lucide="chevron-left" class="w-10 h-10"></i>
+                </button>
+
+                <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full w-auto h-auto object-contain" referrerPolicy="no-referrer">
+
+                <button onclick="nextImage(event)" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white bg-black/20 hover:bg-black/50 p-2 rounded-full transition-all opacity-0 group-hover:opacity-100 z-10">
+                    <i data-lucide="chevron-right" class="w-10 h-10"></i>
+                </button>
+            </div>
+            
+            <!-- Detail Side -->
+            <div class="w-full md:w-1/4 p-6 md:p-8 overflow-y-auto bg-white flex flex-col border-l border-stone-100 custom-scroll h-[40vh] md:h-auto">
+                <span id="lightbox-cat" class="inline-block px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold w-fit mb-4"></span>
+                <h2 id="lightbox-title" class="text-2xl font-serif font-bold text-stone-900 mb-2"></h2>
+                
+                <div class="flex flex-col gap-3 my-6 text-stone-500 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i>
+                        <span id="lightbox-date"></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-amber-600"></i>
+                        <span id="lightbox-loc"></span>
+                    </div>
+                </div>
+
+                <div class="border-t border-stone-100 pt-6">
+                    <p id="lightbox-desc" class="text-stone-600 leading-relaxed text-sm"></p>
+                </div>
+
+                <div class="mt-auto pt-8 flex gap-2">
+                    <button onclick="prevImage()" class="flex-1 py-3 border border-stone-200 text-stone-600 rounded-lg hover:bg-stone-50 transition-colors font-medium flex justify-center">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="nextImage()" class="flex-1 py-3 border border-stone-200 text-stone-600 rounded-lg hover:bg-stone-50 transition-colors font-medium flex justify-center">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA ---
+        const images = [
+            {
+                id: 99,
+                url: "https://drive.google.com/thumbnail?id=1N6s-0nshRWmT7sm6MuFHOHAszLsvDp6U&sz=w1000", 
+                category: "Lamaran",
+                title: "Lamaran Om Bagus",
+                date: "2024",
+                location: "Rumah Calon",
+                description: "Momen bahagia pertunangan Om Bagus. Langkah awal menuju pelaminan."
+            },
+            {
+                id: 100,
+                url: "https://drive.google.com/thumbnail?id=1N7_quyGQLdtEZqI3G1RF2H0JbdEvRIAx&sz=w1000",
+                category: "Lamaran",
+                title: "Momen Tukar Cincin",
+                date: "2024",
+                location: "Rumah Calon",
+                description: "Detik-detik penyematan cincin tunangan. Semoga lancar sampai hari H."
+            },
+            {
+                id: 1,
+                url: "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2070&auto=format&fit=crop",
+                category: "Kumpul Besar",
+                title: "Lebaran Tahun Lalu",
+                date: "April 2024",
+                location: "Rumah Mbah",
+                description: "Momen kumpul lengkap semua anak cucu cicit Mbah MartoSitum."
+            },
+            {
+                id: 2,
+                url: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=2070&auto=format&fit=crop",
+                category: "Jalan-Jalan",
+                title: "Piknik ke Puncak",
+                date: "Desember 2023",
+                location: "Puncak, Bogor",
+                description: "Dingin-dingin makan jagung bakar bareng sepupu."
+            },
+            {
+                id: 3,
+                url: "https://images.unsplash.com/photo-1609220136736-443140cffec6?q=80&w=2070&auto=format&fit=crop",
+                category: "Sejarah",
+                title: "Foto Lawas Mbah",
+                date: "Sekitar 1980",
+                location: "Kampung Halaman",
+                description: "Kenangan masa muda Mbah Marto yang tak terlupakan."
+            },
+            {
+                id: 4,
+                url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2070&auto=format&fit=crop",
+                category: "Cucu & Cicit",
+                title: "Gen Z MartoSitum",
+                date: "Januari 2025",
+                location: "Jakarta",
+                description: "Para penerus generasi yang makin kece."
+            },
+            {
+                id: 5,
+                url: "https://images.unsplash.com/photo-1561525140-c2a4cc68e4bd?q=80&w=2070&auto=format&fit=crop",
+                category: "Kuliner",
+                title: "Masakan Eyang",
+                date: "Setiap Saat",
+                location: "Dapur Legendaris",
+                description: "Opor ayam dan rendang yang rasanya nggak ada tandingannya."
+            },
+            {
+                id: 6,
+                url: "https://images.unsplash.com/photo-1506836467174-27f1042aa48c?q=80&w=1974&auto=format&fit=crop",
+                category: "Jalan-Jalan",
+                title: "Pantai Bareng",
+                date: "Juni 2023",
+                location: "Bali",
+                description: "Sunsetan bareng keluarga besar."
+            }
+        ];
+
+        const categories = ["Semua", "Lamaran", "Kumpul Besar", "Jalan-Jalan", "Sejarah", "Cucu & Cicit", "Kuliner"];
+        
+        let currentCategory = "Semua";
+        let filteredImages = [...images];
+        let currentImage = null;
+
+        // --- INIT ---
+        window.onload = function() {
+            renderCategories();
+            renderGallery();
+            document.getElementById('year').innerText = new Date().getFullYear();
+            lucide.createIcons();
+            
+            // Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.remove('bg-transparent', 'py-6');
+                    navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                } else {
+                    navbar.classList.add('bg-transparent', 'py-6');
+                    navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                }
+            });
+
+            // Keyboard Nav
+            document.addEventListener('keydown', (e) => {
+                if (!currentImage) return;
+                if (e.key === 'ArrowLeft') prevImage();
+                if (e.key === 'ArrowRight') nextImage();
+                if (e.key === 'Escape') closeLightbox();
+            });
+        };
+
+        // --- RENDER LOGIC ---
+        function renderCategories() {
+            const container = document.getElementById('category-container');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="filterCategory('${cat}')" 
+                    class="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${currentCategory === cat ? 'bg-stone-900 text-white shadow-lg transform scale-105' : 'bg-white text-stone-600 hover:bg-stone-200 border border-stone-200'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            filteredImages = cat === "Semua" ? images : images.filter(img => img.category === cat);
+            renderCategories(); // Re-render buttons to update active state
+            renderGallery();
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            const empty = document.getElementById('empty-state');
+            
+            if (filteredImages.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filteredImages.map(img => `
+                <div onclick="openLightbox(${img.id})" class="group relative cursor-pointer break-inside-avoid">
+                    <div class="relative overflow-hidden rounded-xl shadow-md bg-white aspect-[4/5] md:aspect-[4/3]">
+                        <img src="${img.url}" alt="${img.title}" 
+                             referrerPolicy="no-referrer"
+                             onerror="this.src='https://placehold.co/600x400?text=Gagal+Muat'"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                            <span class="text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">${img.category}</span>
+                            <h3 class="text-white font-serif text-xl">${img.title}</h3>
+                            <p class="text-stone-300 text-sm mt-1 line-clamp-2">${img.description}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- LIGHTBOX LOGIC ---
+        function openLightbox(id) {
+            currentImage = filteredImages.find(img => img.id === id);
+            updateLightboxContent();
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            currentImage = null;
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        function updateLightboxContent() {
+            if (!currentImage) return;
+            document.getElementById('lightbox-img').src = currentImage.url;
+            document.getElementById('lightbox-cat').innerText = currentImage.category;
+            document.getElementById('lightbox-title').innerText = currentImage.title;
+            document.getElementById('lightbox-date').innerText = currentImage.date;
+            document.getElementById('lightbox-loc').innerText = currentImage.location;
+            document.getElementById('lightbox-desc').innerText = currentImage.description;
+            // Re-run onerror handler manually if needed, but img tag handles it
+        }
+
+        function prevImage(e) {
+            if(e) e.stopPropagation();
+            if (!currentImage) return;
+            const idx = filteredImages.findIndex(img => img.id === currentImage.id);
+            const newIdx = idx > 0 ? idx - 1 : filteredImages.length - 1;
+            currentImage = filteredImages[newIdx];
+            updateLightboxContent();
+        }
+
+        function nextImage(e) {
+            if(e) e.stopPropagation();
+            if (!currentImage) return;
+            const idx = filteredImages.findIndex(img => img.id === currentImage.id);
+            const newIdx = idx < filteredImages.length - 1 ? idx + 1 : 0;
+            currentImage = filteredImages[newIdx];
+            updateLightboxContent();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
